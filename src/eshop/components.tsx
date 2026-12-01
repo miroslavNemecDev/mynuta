@@ -68,8 +68,9 @@ export function ProductCard({ id, suggest = true }: { id: string; suggest?: bool
         <h3>{nb(product.name)}</h3>
         <span className="es-unit">
           {nb(product.unit)}
-          {product.stock > 0 && product.stock <= 3 ? <em> · poslední {product.stock}</em> : unitPriceLabel(product) && ` · ${unitPriceLabel(product)}`}
+          {product.stock > 0 && product.stock <= 3 && <em> · poslední {product.stock}</em>}
         </span>
+        {unitPriceLabel(product) && <span className="es-unit">{unitPriceLabel(product)}</span>}
         <PriceTag product={product} />
       </div>
     </article>
@@ -130,13 +131,24 @@ function ingredientIcon(productId: string): string {
   return categoryById.get(product.categoryId)?.icon ?? 'trvanlive'
 }
 
-/** Místo fotky receptu kolečko s ikonami hlavních surovin (fotky dodá obsah). */
+/** Ikona hotového jídla, aby se recepty od sebe na první pohled lišily. */
+const RECIPE_DISH: Record<string, string> = {
+  'hovezi-gulas': 'recept-gulas',
+  'spagety-s-rajcatovou-omackou': 'recept-spagety',
+  'bramboraky': 'recept-bramboraky',
+  'michana-vejce-s-pazitkou': 'recept-vejce',
+}
+
+/** Místo fotky receptu kolečko s ikonou jídla, u receptu bez ní ikony hlavních surovin (fotky dodá obsah). */
 export function RecipeArt({ recipe, large = false }: { recipe: Recipe; large?: boolean }) {
+  const dish = RECIPE_DISH[recipe.id]
   const icons = [...new Set(recipe.lines.filter((line) => !line.staple).map((line) => ingredientIcon(line.product)))].slice(0, 3)
   return (
     <span className={`es-recipe-art${large ? ' is-large' : ''}`} aria-hidden="true">
       <span className="es-recipe-circle">
-        {icons.map((name, index) => <BrandIcon key={name} name={name} size={large ? 34 : 26} className={`es-art-${index}`} />)}
+        {dish
+          ? <BrandIcon name={dish} size={large ? 72 : 48} className="es-art-dish" />
+          : icons.map((name, index) => <BrandIcon key={name} name={name} size={large ? 34 : 26} className={`es-art-${index}`} />)}
       </span>
     </span>
   )

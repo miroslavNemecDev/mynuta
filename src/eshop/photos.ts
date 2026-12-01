@@ -1,6 +1,7 @@
 // Fotky produktů z public/produkty/webp-pruhledne. Zatím testovací sada 12 ilustrací.
-// Dokud nejsou fotky ke všemu, dostane zboží bez vlastní fotky náhodnou (ale stálou) fotku ze sady.
-// ?foto=presne ukáže fotky jen tam, kde sedí. Ostatní zboží má ikonu kategorie.
+// Dokud nejsou fotky ke všemu, dostane zboží bez vlastní fotky náhodnou (ale stálou) fotku
+// ze stejné kategorie, aby mléko neukazovalo salám. Kategorie bez fotek mají dál ikonu.
+// ?foto=presne ukáže fotky jen tam, kde sedí.
 import type { Product } from './catalog.ts'
 import { hashString } from './text.ts'
 
@@ -42,7 +43,21 @@ const PHOTO_BY_ID: Record<string, PhotoFile> = {
 
 const randomMode = new URLSearchParams(window.location.search).get('foto') !== 'presne'
 
+/** Kategorie -> fotky, které do ní patří. */
+const FILES_BY_CATEGORY: Record<string, PhotoFile[]> = {
+  maso: ['01_kureci_rizky', '02_mlete_hovezi', '03_veprova_krkovice', '04_kureci_parky', '05_sunka', '06_salam'],
+  mlecne: ['07_eidam', '08_maslo', '09_vejce'],
+  pecivo: ['10_rohliky'],
+  ovoce: ['11_jablka'],
+  zelenina: ['12_brambory'],
+}
+
+function randomFromCategory(product: Product): PhotoFile | undefined {
+  const files = FILES_BY_CATEGORY[product.categoryId]
+  return files?.[hashString(product.id) % files.length]
+}
+
 export function photoFor(product: Product): string | undefined {
-  const file = PHOTO_BY_ID[product.id] ?? (randomMode ? FILES[hashString(product.id) % FILES.length] : undefined)
+  const file = PHOTO_BY_ID[product.id] ?? (randomMode ? randomFromCategory(product) : undefined)
   return file && `${DIR}${file}.webp`
 }
