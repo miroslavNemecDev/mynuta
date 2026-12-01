@@ -49,7 +49,7 @@ export function Footer() {
         </div>
         <div>
           <h3>Výdejna</h3>
-          <p>{BUSINESS.pickupAddress ?? <mark className="es-todo">adresa: {MISSING}</mark>}<br />{BUSINESS.area}</p>
+          <p>{BUSINESS.pickupAddress ?? <mark className="es-todo">adresa: {MISSING}</mark>}</p>
           <dl className="es-footer-hours">
             {BUSINESS.hours.map(([days, time]) => <div key={days}><dt>{days}</dt><dd>{time}</dd></div>)}
           </dl>
@@ -60,7 +60,6 @@ export function Footer() {
             <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a><br />
             {BUSINESS.phone ? <a href={`tel:${BUSINESS.phone.replace(/\s/g, '')}`}>{BUSINESS.phone}</a> : <mark className="es-todo">telefon: {MISSING}</mark>}
           </p>
-          <p className="es-footer-pay"><BrandIcon name="karta" size={18} /> {nb('Platba online kartou nebo na místě hotově či kartou')}</p>
         </div>
         <nav aria-label="Informace">
           <h3>Nákup</h3>
@@ -70,6 +69,7 @@ export function Footer() {
           {link('kontakt')}
         </nav>
       </div>
+      <p className="es-footer-pay"><BrandIcon name="karta" size={18} /> {nb('Platba online kartou nebo na místě hotově či kartou')}</p>
       <p className="es-footer-legal">
         {BUSINESS.brand} · {BUSINESS.operator} · IČO {BUSINESS.ico ?? <mark className="es-todo">{MISSING}</mark>}
         <br />{nb('Prototyp e-shopu. Ceny, zásoby a recepty jsou ukázkové, objednávka se nikam neodešle.')}

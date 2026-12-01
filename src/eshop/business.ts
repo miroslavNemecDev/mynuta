@@ -6,7 +6,6 @@ export const BUSINESS = {
   ico: null as string | null,
   seat: null as string | null,
   pickupAddress: null as string | null,
-  area: 'Plzeň-Slovany',
   email: 'info@mynuta.cz',
   phone: null as string | null,
   hours: [['Po–Pá', '8–20'], ['So', '9–12'], ['Ne', 'zavřeno']] as const,

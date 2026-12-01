@@ -32,7 +32,7 @@ export function HomePage() {
         {nextDay && (
           <p className="es-next">
             <BrandIcon name="hodiny" size={18} />
-            <span>Nejbližší výdej <strong>{pickupLabel(nextDay, nextDay.slots[0])}</strong> · Plzeň-Slovany</span>
+            <span>Nejbližší výdej <strong>{pickupLabel(nextDay, nextDay.slots[0])}</strong></span>
           </p>
         )}
 
@@ -438,7 +438,7 @@ export function DonePage({ orderId }: { orderId: string }) {
       </div>
 
       <h1>Hotovo, objednávku mám.</h1>
-      <p className="es-intro">{nb(`Výdej ${order.pickup} ve výdejně na Slovanech. Nákup bude zabalený a se jménem na tašce.`)}</p>
+      <p className="es-intro">{nb(`Výdej ${order.pickup} ve výdejně. Nákup bude zabalený a se jménem na tašce.`)}</p>
 
       <ol className="es-next-steps">
         <li><strong>Přijdeš.</strong>{nb(' V čas výdeje, cestou odkudkoli.')}</li>

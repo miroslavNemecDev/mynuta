@@ -56,7 +56,7 @@ export function DesktopNav({ category, subId, page }: { category?: Category; sub
       {nextDay && (
         <p className="es-side-info">
           <BrandIcon name="hodiny" size={18} />
-          <span>{nb('Nejbližší výdej')} <strong>{pickupLabel(nextDay, nextDay.slots[0])}</strong><br />{nb('Plzeň-Slovany · Po–Pá 8–20, So 9–12')}</span>
+          <span>{nb('Nejbližší výdej')} <strong>{pickupLabel(nextDay, nextDay.slots[0])}</strong><br />{nb('Po–Pá 8–20, So 9–12')}</span>
         </p>
       )}
     </aside>

@@ -12,7 +12,7 @@ export const INFO_PAGES: InfoPage[] = [
     title: 'Obchodní podmínky',
     summary: 'Objednáš online, nákup ti připravím a vyzvedneš ho ve výdejně v čase, který si vybereš. Zaplatíš předem online, nebo na místě hotově či kartou.',
     sections: [
-      { heading: 'Prodávající', paragraphs: [`Prodávajícím je ${seller()}. Výdejna: ${orMissing(BUSINESS.pickupAddress)}, ${BUSINESS.area}.`] },
+      { heading: 'Prodávající', paragraphs: [`Prodávajícím je ${seller()}. Výdejna: ${orMissing(BUSINESS.pickupAddress)}.`] },
       { heading: 'Objednávka a uzavření smlouvy', paragraphs: [
         'Objednávku odešleš tlačítkem Objednat. Hned potom ti přijde e-mail se shrnutím. Kupní smlouva je uzavřená ve chvíli, kdy ti objednávku potvrdím.',
         'Kdyby něco z objednávky došlo, dám ti vědět e-mailem hned, ne až u pultu. Chybějící zboží neúčtuji, případně nabídnu náhradu.',
@@ -73,7 +73,7 @@ export const INFO_PAGES: InfoPage[] = [
     title: 'Kontakt',
     summary: 'Napiš nebo zavolej, ozvu se co nejdřív.',
     sections: [
-      { heading: 'Výdejna', paragraphs: [`${orMissing(BUSINESS.pickupAddress)}, ${BUSINESS.area}`, ...BUSINESS.hours.map(([days, time]) => `${days}: ${time}`)] },
+      { heading: 'Výdejna', paragraphs: [orMissing(BUSINESS.pickupAddress), ...BUSINESS.hours.map(([days, time]) => `${days}: ${time}`)] },
       { heading: 'Napiš nebo zavolej', paragraphs: [`E-mail: ${BUSINESS.email}`, `Telefon: ${orMissing(BUSINESS.phone)}`] },
       { heading: 'Provozovatel', paragraphs: [`${BUSINESS.operator}, IČO ${orMissing(BUSINESS.ico)}, sídlo ${orMissing(BUSINESS.seat)}`] },
     ],
