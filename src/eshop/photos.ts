@@ -1,6 +1,6 @@
 // Fotky produktů z public/produkty/webp-pruhledne. Zatím testovací sada 12 ilustrací.
-// Produkty bez fotky dál ukazují ikonu kategorie.
-// Test: ?prototyp=eshop&foto=nahodne dá náhodnou (ale stálou) fotku každému zboží.
+// Dokud nejsou fotky ke všemu, dostane zboží bez vlastní fotky náhodnou (ale stálou) fotku ze sady.
+// ?foto=presne ukáže fotky jen tam, kde sedí. Ostatní zboží má ikonu kategorie.
 import type { Product } from './catalog.ts'
 import { hashString } from './text.ts'
 
@@ -40,7 +40,7 @@ const PHOTO_BY_ID: Record<string, PhotoFile> = {
   'brambory-konzumni': '12_brambory',
 }
 
-const randomMode = new URLSearchParams(window.location.search).get('foto') === 'nahodne'
+const randomMode = new URLSearchParams(window.location.search).get('foto') !== 'presne'
 
 export function photoFor(product: Product): string | undefined {
   const file = PHOTO_BY_ID[product.id] ?? (randomMode ? FILES[hashString(product.id) % FILES.length] : undefined)
