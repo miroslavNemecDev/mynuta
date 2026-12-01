@@ -5,7 +5,7 @@ import {
   CalendarDays,
   Clock,
   ChevronDown,
-  MapPin,
+  CreditCard,
   ShoppingBasket,
 } from 'lucide-react'
 import './PublicLanding.css'
@@ -84,7 +84,7 @@ const facts = [
   { Icon: ShoppingBasket, title: 'Přibližně 500', text: 'druhů zboží' },
   { Icon: Clock, title: 'Výdej do minuty', text: 'nákup čeká zabalený' },
   { Icon: CalendarDays, title: 'Po–Pá 8–20, So 9–12', text: 'V neděli zavřeno' },
-  { Icon: MapPin, title: 'Místo upřesním', text: 'registrovaní se ho dozví první' },
+  { Icon: CreditCard, title: 'Kartou i hotově', text: 'předem online, nebo na místě' },
 ]
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
@@ -258,7 +258,12 @@ function PublicLanding() {
         </section>
 
         <section className="interest-section wrap" id="zajemci">
-          <div className="interest-copy"><span className="section-label">REGISTRACE</span><h2>{t('Do obchodu se dostaneš jako první.')}</h2><p>{t('Ceny ukážu, až budou na sto procent jisté, těsně před otevřením. Registrovaní dostanou odkaz do e-shopu dřív než ostatní. O termínu otevření se dozvíš jako první.')}</p></div>
+          <div className="interest-copy"><span className="section-label">REGISTRACE</span><h2>{t('Do obchodu se dostaneš jako první.')}</h2><p>{t('Ceny ukážu, až budou na sto procent jisté, těsně před otevřením. Registrovaní dostanou odkaz do e-shopu dřív než ostatní. O termínu otevření se dozvíš jako první.')}</p>
+            <figure className="eshop-preview">
+              <img src={publicAsset('nahled-eshopu.webp')} width={440} height={857} loading="lazy" decoding="async" alt={t('Náhled e-shopu Mynuta na telefonu: obvyklý nákup a kategorie zboží')} />
+              <figcaption>{t('Takhle budeš nakupovat.')}</figcaption>
+            </figure>
+          </div>
           <form className="interest-demo" onSubmit={handleInterestSubmit} noValidate>
             <span className="demo-badge"><span /> Odkaz ti pošlu před otevřením</span>
             <label htmlFor="interest-email">{t('Tvůj e-mail')}</label>
