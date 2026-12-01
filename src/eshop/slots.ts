@@ -53,11 +53,6 @@ export function pickupDays(now: Date, count = 6): PickupDay[] {
   return days
 }
 
-/** „dnes 17:00“, „zítra 9:30“, „po 23. 11. 8:00“ */
-export function pickupLabel(day: PickupDay, minutes: number): string {
-  return `${day.label.toLocaleLowerCase('cs')} ${timeLabel(minutes)}`
-}
-
 function shortTime(minutes: number): string {
   return minutes % 60 ? timeLabel(minutes) : String(minutes / 60)
 }

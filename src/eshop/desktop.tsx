@@ -1,15 +1,12 @@
 // Sloupce pro počítač (od 1024 px): vlevo kategorie, vpravo taška. Na mobilu je CSS schová.
-import { useState } from 'react'
 import { categories, type Category } from './catalog.ts'
 import { BrandIcon } from './icons.tsx'
 import { BagContents } from './overlays.tsx'
-import { pickupDays, pickupLabel } from './slots.ts'
 import { useShop } from './ShopContext.ts'
-import { formatPrice, itemCount, nb } from './text.ts'
+import { formatPrice, itemCount } from './text.ts'
 
 export function DesktopNav({ category, subId, page }: { category?: Category; subId?: string; page: string }) {
   const shop = useShop()
-  const [nextDay] = useState(() => pickupDays(new Date(), 1)[0])
 
   return (
     <aside className="es-side" aria-label="Kategorie">
@@ -53,12 +50,6 @@ export function DesktopNav({ category, subId, page }: { category?: Category; sub
           <span className="es-side-icon es-side-icon-soft"><BrandIcon name="recepty" size={20} /></span>Recepty
         </button>
       </nav>
-      {nextDay && (
-        <p className="es-side-info">
-          <BrandIcon name="hodiny" size={18} />
-          <span>{nb('Nejbližší výdej')} <strong>{pickupLabel(nextDay, nextDay.slots[0])}</strong><br />{nb('Po–Pá 8–20, So 9–12')}</span>
-        </p>
-      )}
     </aside>
   )
 }

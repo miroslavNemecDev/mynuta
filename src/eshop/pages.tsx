@@ -15,7 +15,7 @@ import { defaultEntry, recipeTotal, resolveRecipe, type RecipeEntry } from './ba
 import { ProductCard, ProductGrid, RecipeArt, RecipeCard, Shelf, Sheet, Thumb, TopBar } from './components.tsx'
 import { BrandIcon } from './icons.tsx'
 import { BagButton } from './overlays.tsx'
-import { pickupDays, pickupLabel, windowLabel, windowPart } from './slots.ts'
+import { pickupDays, windowLabel, windowPart } from './slots.ts'
 import { SORT_OPTIONS, TAGS, isSortMode, matchesTags, sortIds, type SortMode } from './sorting.ts'
 import { useShop } from './ShopContext.ts'
 import { useStoredState } from './storage.ts'
@@ -23,18 +23,11 @@ import { formatPrice, itemCount, nb, plural } from './text.ts'
 
 export function HomePage() {
   const shop = useShop()
-  const [nextDay] = useState(() => pickupDays(new Date(), 1)[0])
   const usual = inStockFirst(shop.usual)
 
   return (
     <>
       <main className="es-main">
-        {nextDay && (
-          <p className="es-next">
-            <BrandIcon name="hodiny" size={18} />
-            <span>Nejbližší výdej <strong>{pickupLabel(nextDay, nextDay.slots[0])}</strong></span>
-          </p>
-        )}
 
         {usual.length > 0 && (
           <Shelf title="Tvoje obvyklé" action={{ label: 'Zopakovat nákup', onClick: shop.repeatLast }}>
