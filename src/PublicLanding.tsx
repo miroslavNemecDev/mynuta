@@ -84,7 +84,7 @@ const facts = [
   { Icon: ShoppingBasket, title: 'Přibližně 500', text: 'druhů zboží' },
   { Icon: Clock, title: 'Výdej do minuty', text: 'nákup čeká zabalený' },
   { Icon: CalendarDays, title: 'Po–Pá 8–20, So 9–12', text: 'V neděli zavřeno' },
-  { Icon: MapPin, title: 'Plzeň-Slovany', text: 'adresu pošlu registrovaným' },
+  { Icon: MapPin, title: 'Místo upřesním', text: 'registrovaní se ho dozví první' },
 ]
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
@@ -195,7 +195,7 @@ function PublicLanding() {
       <main>
         <section className={`public-hero wrap${heroVisible ? '' : ' hero-waiting'}`} aria-labelledby="hero-title">
           <div className="hero-copy">
-            <span className="hero-eyebrow"><span /> VÝDEJNA POTRAVIN · PLZEŇ-SLOVANY</span>
+            <span className="hero-eyebrow"><span /> VÝDEJNA POTRAVIN</span>
             <h1 id="hero-title">
               <span className="sr-only">Bez hledání, nervů a front.</span>
               <span className="hero-title-line hero-title-struck" aria-hidden="true">
@@ -308,7 +308,7 @@ function PublicLanding() {
         </section>
       </main>
 
-      <footer className="public-footer"><div className="wrap"><Brand /><span className="footer-info"><span>{t('Plzeň-Slovany')}</span><span className="footer-sep" aria-hidden="true">{' · '}</span>{contactLink}</span><a href="#nahoru">Zpátky nahoru ↑</a></div></footer>
+      <footer className="public-footer"><div className="wrap"><Brand /><span className="footer-info">{contactLink}</span><a href="#nahoru">Zpátky nahoru ↑</a></div></footer>
     </div>
   )
 }
