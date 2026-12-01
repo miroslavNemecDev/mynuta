@@ -1,0 +1,14 @@
+mynuta – fotky produktů do e-shopu
+
+Název souboru = ID produktu: název bez diakritiky, malými písmeny, mezery nahradí pomlčky.
+  Banány           -> banany.webp
+  Jablka Gala      -> jablka-gala.webp
+  Rohlík           -> rohlik.webp
+  Mléko polotučné  -> mleko-polotucne.webp
+  Hruška Williams  -> hruska-williams.webp
+
+Formát: .webp (nejmenší), jde i .jpg nebo .png
+Velikost: čtverec 800 × 800 px, do 150 kB
+Pozadí: jednolité světlé nebo průhledné, produkt uprostřed, kolem trochu volného místa
+
+Fotky v této složce budou na webu veřejně na adrese /produkty/<soubor>.

@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Minus, Plus, X } from 'lucide-react'
 import { categoryById, minutesLabel, priceOf, productById, type Product, type Recipe } from './catalog.ts'
 import { defaultEntry, recipeTotal, resolveRecipe } from './bag.ts'
 import { BrandIcon } from './icons.tsx'
+import { photoFor } from './photos.ts'
 import { useShop } from './ShopContext.ts'
 import { unitPriceLabel } from './sorting.ts'
 import { formatPrice, itemCount, nb, plural } from './text.ts'
@@ -19,9 +20,12 @@ export function PriceTag({ product, className = '' }: { product: Product; classN
 export function Thumb({ product, size = 34, className = '' }: { product: Product; size?: number; className?: string }) {
   const category = categoryById.get(product.categoryId)
   const icon = product.name.startsWith('Vejce') ? 'vejce' : category?.icon ?? 'trvanlive'
+  const photo = photoFor(product)
   return (
-    <span className={`es-thumb ${className}`} style={{ background: category?.tone }}>
-      <BrandIcon name={icon} size={size} />
+    <span className={`es-thumb${photo ? ' has-photo' : ''} ${className}`} style={{ background: category?.tone }}>
+      {photo
+        ? <img className="es-thumb-photo" src={photo} alt="" loading="lazy" decoding="async" />
+        : <BrandIcon name={icon} size={size} />}
     </span>
   )
 }

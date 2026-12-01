@@ -184,6 +184,11 @@ html.es-locked, html.es-locked body { overflow: hidden; }
 .es-card-open { position: absolute; z-index: 1; inset: 0; padding: 0; background: transparent; border: 0; border-radius: inherit; }
 .es-card-media { position: relative; }
 .es-thumb { display: grid; place-items: center; }
+/* Fotka produktu: celé balení vidět, kolem trochu místa. Na kartě je dole vpravo tlačítko +, proto víc místa dole. */
+.es-thumb.has-photo { overflow: hidden; }
+.es-thumb-photo { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; padding: 6%; }
+.es-card .es-thumb-photo { padding: 6% 14% 10% 6%; }
+.es-thumb-small .es-thumb-photo { padding: 2px; }
 .es-card .es-thumb { aspect-ratio: 1 / .82; }
 /* Ikona vlevo nahoru, aby ji tlačítko + v rohu nezakrylo */
 .es-card .es-thumb .es-icon { margin: 0 14px 20px 0; }
